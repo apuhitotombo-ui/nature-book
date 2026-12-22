@@ -188,12 +188,69 @@ facts:"The ocean is divided into five commonly recognised ocean basins."
 function showNature(key){
 const item=discoveries[key];
 if(!item)return;
+
+const visuals = key === "sunflower" ? `
+<div class="section">
+<h3>📸 Real photograph</h3>
+<img
+src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Helianthus_annuus1.jpg"
+alt="Common sunflower"
+style="width:100%;border-radius:14px;max-height:420px;object-fit:cover"
+>
+<p><small>Photo: Zaka / Wikimedia Commons — Public domain.</small></p>
+</div>
+
+<div class="section">
+<h3>🌻 Scientific anatomy illustration</h3>
+<svg viewBox="0 0 340 390" width="100%" role="img" aria-label="Sunflower showing flower, leaves, stem and roots">
+<rect width="340" height="390" rx="14" fill="#102c1d"/>
+<path d="M0 290 H340" stroke="#9b7547" stroke-width="3"/>
+<path d="M165 290 Q155 240 165 170 Q170 120 165 80" fill="none" stroke="#70c66a" stroke-width="9" stroke-linecap="round"/>
+<path d="M164 220 Q115 175 85 205 Q110 245 164 220" fill="#55a95c" stroke="#a3f28c" stroke-width="2"/>
+<path d="M166 185 Q210 145 250 170 Q225 210 166 185" fill="#55a95c" stroke="#a3f28c" stroke-width="2"/>
+<g transform="translate(165 75)">
+<circle r="22" fill="#75421f"/>
+<g fill="#f4cb36">
+<ellipse rx="10" ry="27" cy="-37"/>
+<ellipse rx="10" ry="27" cy="37"/>
+<ellipse rx="27" ry="10" cx="-37"/>
+<ellipse rx="27" ry="10" cx="37"/>
+<ellipse rx="10" ry="27" cx="-27" cy="-27" transform="rotate(-45)"/>
+<ellipse rx="10" ry="27" cx="27" cy="27" transform="rotate(-45)"/>
+<ellipse rx="10" ry="27" cx="27" cy="-27" transform="rotate(45)"/>
+<ellipse rx="10" ry="27" cx="-27" cy="27" transform="rotate(45)"/>
+</g>
+<circle r="19" fill="#75421f"/>
+<circle r="13" fill="#a66b2e"/>
+</g>
+<g fill="none" stroke="#c49a6c" stroke-width="3" stroke-linecap="round">
+<path d="M165 290 Q145 315 125 350 M165 290 Q185 320 205 350 M165 290 Q165 325 160 365 M145 315 L110 330 M185 320 L225 335"/>
+</g>
+<g fill="#f3f8f1" font-size="11">
+<text x="205" y="36">Flower head</text>
+<text x="245" y="178">Leaf</text>
+<text x="185" y="255">Stem</text>
+<text x="205" y="355">Roots</text>
+<text x="15" y="305">Soil</text>
+</g>
+<g stroke="#f3f8f1" stroke-width="1" fill="none">
+<path d="M200 40 L183 55"/>
+<path d="M240 182 L210 188"/>
+<path d="M180 250 L169 250"/>
+<path d="M200 345 L185 335"/>
+</g>
+</svg>
+<p><small>Simplified educational diagram — not to scale.</small></p>
+</div>
+` : "";
+
 document.getElementById("result").innerHTML=`
 <div class="card">
 <span class="tag">${item.category}</span>
 <h2>${item.name}</h2>
 <p class="scientific">${item.scientific}</p>
 <p>${item.description}</p>
+${visuals}
 <div class="section"><h3>🔬 Anatomy</h3><p>${item.anatomy}</p></div>
 <div class="section"><h3>🧪 Composition</h3><p>${item.composition}</p></div>
 <div class="section"><h3>🌱 Life cycle</h3><p>${item.life}</p></div>
@@ -201,31 +258,11 @@ document.getElementById("result").innerHTML=`
 <div class="section"><h3>🛡️ Survival</h3><p>${item.survival}</p></div>
 <div class="section"><h3>🐝 Ecological role</h3><p>${item.ecology}</p></div>
 <div class="section"><h3>💡 Interesting facts</h3><p>${item.facts}</p></div>
-<p><small>Educational sample entry. Details vary by species and conditions; references will be added as the library grows.</small></p>
+<p><small>Educational sample entry. Details vary by species and conditions.</small></p>
 </div>`;
+
 document.getElementById("result").scrollIntoView({behavior:"smooth"});
 }
 
-function searchNature(){
-const query=document.getElementById("searchInput").value.trim().toLowerCase();
-const key=Object.keys(discoveries).find(k=>
-k===query ||
-discoveries[k].name.toLowerCase()===query ||
-discoveries[k].scientific.toLowerCase()===query
-);
-if(key){showNature(key);return;}
-document.getElementById("result").innerHTML=
-`<div class="card"><h3>🔎 Not in our library yet</h3><p>We haven't added an entry for "<b>${query.replace(/[&<>"']/g,"")}</b>" yet. Nature Book's knowledge library will grow over time.</p></div>`;
-}
 
-function searchCategory(category){
-const items=Object.keys(discoveries).filter(k=>discoveries[k].category===category);
-document.getElementById("result").innerHTML=`
-<div class="card"><h2>${category}</h2><p>Explore these entries:</p>
-${items.length?items.map(k=>`<button style="margin:5px" onclick="showNature('${k}')">${discoveries[k].name}</button>`).join(""):"<p>More entries coming soon.</p>"}
-</div>`;
-document.getElementById("result").scrollIntoView({behavior:"smooth"});
-}
-</script>
-</body>
-</html>
+
