@@ -1,1 +1,909 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07140e">
+<title>Nature Book | Scientific Encyclopedia</title>
+<style>
+:root {
+ --bg:#07140e;
+ --surface:#10251a;
+ --surface2:#173426;
+ --green:#a5f28c;
+ --text:#eff8ef;
+ --muted:#a9c2ae;
+ --border:#294a35;
+ --gold:#e5c77b;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+}
+button,input {font:inherit}
+button {cursor:pointer}
+header {
+ padding:24px 15px;
+ text-align:center;
+ background:linear-gradient(135deg,#173c27,#08170f);
+ border-bottom:1px solid var(--border);
+}
+.logo {
+ color:var(--green);
+ font-size:30px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+header p {color:var(--muted);margin-bottom:0}
+nav {
+ position:sticky;
+ top:0;
+ z-index:10;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:8px;
+ padding:12px;
+ background:#0b1c13ed;
+ border-bottom:1px solid var(--border);
+ backdrop-filter:blur(12px);
+}
+nav button {
+ background:transparent;
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:22px;
+ padding:10px 15px;
+}
+nav button:hover {background:var(--surface2)}
+main {
+ max-width:1150px;
+ margin:auto;
+ padding:18px;
+}
+.hero {
+ text-align:center;
+ padding:48px 10px 35px;
+}
+.eyebrow {
+ color:var(--green);
+ letter-spacing:3px;
+ font-size:11px;
+ font-weight:bold;
+}
+.hero h1 {
+ color:var(--green);
+ font-size:clamp(32px,7vw,55px);
+ margin:17px 0 10px;
+}
+.hero p {
+ color:var(--muted);
+ line-height:1.8;
+ max-width:650px;
+ margin:auto;
+}
+.search {
+ display:flex;
+ gap:9px;
+ max-width:720px;
+ margin:28px auto 12px;
+}
+input {
+ background:#10271b;
+ color:white;
+ border:1px solid #42664a;
+ border-radius:11px;
+ padding:15px;
+ min-width:0;
+}
+.search input {flex:1}
+.primary {
+ background:var(--green);
+ color:#07140e;
+ border:0;
+ border-radius:10px;
+ padding:14px 19px;
+ font-weight:bold;
+}
+.primary:hover {background:#c2ffa9}
+.secondary {
+ background:var(--surface2);
+ color:var(--text);
+ border:1px solid var(--border);
+ padding:11px 15px;
+ border-radius:9px;
+}
+section {margin-bottom:32px}
+h2 {color:var(--green)}
+h3 {color:var(--green)}
+.muted {color:var(--muted)}
+.heading {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:10px;
+ margin:30px 0 15px;
+}
+.grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:13px;
+}
+.category {
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:21px 10px;
+ text-align:center;
+ transition:.2s;
+}
+.category:hover {
+ transform:translateY(-4px);
+ background:var(--surface2);
+}
+.category span {
+ display:block;
+ font-size:31px;
+ margin-bottom:10px;
+}
+.panel {
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:20px;
+ margin:18px 0;
+ line-height:1.7;
+}
+.cards {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+ gap:17px;
+}
+.card {
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:15px;
+ overflow:hidden;
+ min-width:0;
+}
+.card img {
+ width:100%;
+ height:215px;
+ object-fit:cover;
+ display:block;
+ background:var(--surface2);
+}
+.card-body {padding:16px}
+.card-body p {
+ color:var(--muted);
+ line-height:1.65;
+}
+.tag {
+ display:inline-block;
+ color:var(--green);
+ background:#244832;
+ padding:5px 10px;
+ border-radius:20px;
+ font-size:11px;
+ letter-spacing:.5px;
+}
+.entry-image {
+ width:100%;
+ max-height:480px;
+ object-fit:cover;
+ border-radius:13px;
+ background:var(--surface2);
+}
+.entry-section {
+ border-top:1px solid var(--border);
+ margin-top:22px;
+ padding-top:15px;
+ line-height:1.8;
+}
+.entry-section h3 {margin-bottom:5px}
+.source {
+ font-size:13px;
+ color:var(--muted);
+}
+a {color:var(--green)}
+.loader {
+ text-align:center;
+ padding:35px 10px;
+ color:var(--green);
+}
+.spinner {
+ width:27px;
+ height:27px;
+ border:3px solid var(--border);
+ border-top-color:var(--green);
+ border-radius:50%;
+ animation:spin .8s linear infinite;
+ margin:0 auto 12px;
+}
+@keyframes spin {to{transform:rotate(360deg)}}
+.hidden {display:none!important}
+.upload {
+ border:1px dashed #668a6c;
+ border-radius:14px;
+ padding:25px;
+ text-align:center;
+}
+#preview {
+ max-width:100%;
+ max-height:380px;
+ object-fit:contain;
+ border-radius:12px;
+ margin-top:15px;
+}
+footer {
+ text-align:center;
+ padding:35px 15px;
+ border-top:1px solid var(--border);
+ color:var(--muted);
+}
+button:focus-visible,input:focus-visible {
+ outline:2px solid var(--green);
+ outline-offset:3px;
+}
+@media(max-width:520px) {
+ main {padding:12px}
+ .search {flex-wrap:wrap}
+ .search input {flex-basis:100%}
+ .search button {flex:1}
+ nav {gap:5px}
+ nav button {font-size:12px;padding:9px 11px}
+ .hero {padding-top:35px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🌿 NATURE BOOK</div>
+ <p>Discover • Learn • Explore</p>
+</header>
+
+<nav>
+ <button onclick="goHome()">Home</button>
+ <button onclick="goCategories()">Categories</button>
+ <button onclick="goImageLab()">Image Lab</button>
+ <button onclick="randomDiscovery()">Discover</button>
+</nav>
+
+<main>
+
+<section class="hero">
+ <div class="eyebrow">THE NATURAL WORLD • SCIENTIFIC KNOWLEDGE</div>
+ <h1>Explore the Living World</h1>
+ <p>
+ Discover the science, beauty and secrets of plants,
+ animals, insects, microorganisms and our planet.
+ </p>
+
+ <div class="search">
+  <input
+   id="searchInput"
+   type="search"
+   placeholder="Search sunflower, butterfly, lion..."
+   autocomplete="off"
+  >
+  <button class="primary" id="searchButton">
+   Explore →
+  </button>
+ </div>
+ <p class="muted" style="font-size:12px">
+ Search common names, scientific names and natural science topics.
+ </p>
+</section>
+
+<div id="status" class="muted" role="status"
+ aria-live="polite"></div>
+
+<div id="result"></div>
+
+<section id="categories">
+ <div class="heading">
+  <h2>Explore Categories</h2>
+  <span class="tag">10 WORLDS</span>
+ </div>
+
+ <div class="grid">
+  <button class="category" data-query="plants">
+   <span>🌻</span>Plants
+  </button>
+  <button class="category" data-query="animals">
+   <span>🦁</span>Animals
+  </button>
+  <button class="category" data-query="insects">
+   <span>🦋</span>Insects
+  </button>
+  <button class="category" data-query="birds">
+   <span>🦅</span>Birds
+  </button>
+  <button class="category" data-query="fungi">
+   <span>🍄</span>Fungi
+  </button>
+  <button class="category" data-query="oceans">
+   <span>🌊</span>Oceans
+  </button>
+  <button class="category" data-query="trees">
+   <span>🌳</span>Trees
+  </button>
+  <button class="category" data-query="reptiles">
+   <span>🐍</span>Reptiles
+  </button>
+  <button class="category" data-query="marine life">
+   <span>🐬</span>Marine Life
+  </button>
+  <button class="category" data-query="microorganisms">
+   <span>🔬</span>Microorganisms
+  </button>
+ </div>
+</section>
+
+<section>
+ <div class="heading">
+  <h2>🌟 Featured Discoveries</h2>
+  <span class="tag">START EXPLORING</span>
+ </div>
+ <div id="featured" class="cards"></div>
+</section>
+
+<section class="panel">
+ <h2>🔬 The Science Explorer</h2>
+ <p class="muted">
+ Understand how nature works. Explore biology, ecology,
+ evolution, photosynthesis, genetics and Earth's ecosystems.
+ </p>
+ <button class="primary" onclick="searchFor('Photosynthesis')">
+ Explore Photosynthesis
+ </button>
+</section>
+
+<section class="panel" id="imageLab">
+ <h2>📷 Nature Image Lab</h2>
+ <p class="muted">
+ Select or take a photograph to preview it.
+ Automatic AI identification is not enabled in this version.
+ </p>
+ <div class="upload">
+  <input type="file" id="imageInput"
+   accept="image/*" capture="environment">
+  <p id="imageStatus" class="muted">
+   Your selected image stays in this page.
+  </p>
+  <img id="preview" class="hidden" alt="Nature image preview">
+ </div>
+</section>
+
+<section class="panel">
+ <h2>🌍 Discover Our Planet</h2>
+ <p class="muted">
+ Nature connects every living organism.
+ Explore habitats, food webs, climate,
+ biodiversity and environmental systems.
+ </p>
+ <button class="primary" onclick="searchFor('Ecosystem')">
+ Explore Ecosystems →
+ </button>
+</section>
+
+</main>
+
+<footer>
+ <h2>🌿 Nature Book</h2>
+ <p>Discover • Learn • Understand • Protect</p>
+ <p>Scientific knowledge for curious minds.</p>
+ <small>Nature Book © 2026</small>
+</footer>
+
+<script>
+"use strict";
+
+// ======================================
+// APPLICATION SETTINGS
+// ======================================
+
+const API = "https://en.wikipedia.org/w/api.php";
+const COMMONS = "https://commons.wikimedia.org/w/api.php";
+
+const result = document.getElementById("result");
+const statusBox = document.getElementById("status");
+const searchInput = document.getElementById("searchInput");
+
+let requestID = 0;
+let lastQuery = "";
+
+// ======================================
+// FEATURED DISCOVERIES
+// ======================================
+
+const featured = [
+ {name:"Sunflower",query:"Sunflower"},
+ {name:"Butterfly",query:"Butterfly"},
+ {name:"Lion",query:"Lion"},
+ {name:"Ocean",query:"Ocean"},
+ {name:"Rose",query:"Rose"},
+ {name:"Oak Tree",query:"Oak tree"}
+];
+
+// ======================================
+// SAFE HTML HELPERS
+// ======================================
+
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[char]);
+}
+
+function safeURL(value) {
+ try {
+  const url = new URL(value);
+  if(url.protocol === "https:") return url.href;
+ } catch(e) {}
+ return "";
+}
+
+function showLoading(message) {
+ result.innerHTML = `
+  <div class="loader">
+   <div class="spinner"></div>
+   ${escapeHTML(message)}
+  </div>
+ `;
+}
+
+function setStatus(message) {
+ statusBox.textContent = message;
+}
+
+function makeURL(base, params) {
+ return base + "?" + new URLSearchParams(params);
+}
+
+// ======================================
+// NAVIGATION
+// ======================================
+
+function goHome() {
+ result.innerHTML = "";
+ setStatus("Welcome to Nature Book.");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goCategories() {
+ document.getElementById("categories")
+ .scrollIntoView({behavior:"smooth"});
+}
+
+function goImageLab() {
+ document.getElementById("imageLab")
+ .scrollIntoView({behavior:"smooth"});
+}
+
+function searchFor(query) {
+ searchInput.value = query;
+ searchNature();
+}
+
+function randomDiscovery() {
+ const item = featured[
+  Math.floor(Math.random() * featured.length)
+ ];
+ searchFor(item.query);
+}
+
+// ======================================
+// FEATURED CARDS
+// ======================================
+
+async function loadFeatured() {
+ const container = document.getElementById("featured");
+
+ container.innerHTML = featured.map((item,index) => `
+  <article class="card">
+   <div id="featured-image-${index}"
+    style="height:215px;background:#173426;
+    display:grid;place-items:center;font-size:40px">
+    🌿
+   </div>
+   <div class="card-body">
+    <span class="tag">DISCOVERY</span>
+    <h3>${escapeHTML(item.name)}</h3>
+    <button class="primary"
+     data-feature="${index}">
+     Explore →
+    </button>
+   </div>
+  </article>
+ `).join("");
+
+ featured.forEach((item,index) => {
+  loadFeaturedImage(item.name,index);
+ });
+}
+
+async function loadFeaturedImage(name,index) {
+ try {
+  const params = {
+   action:"query",
+   generator:"search",
+   gsrsearch:name,
+   gsrnamespace:"0",
+   gsrlimit:"1",
+   prop:"pageimages",
+   piprop:"thumbnail",
+   pithumbsize:"600",
+   format:"json",
+   origin:"*"
+  };
+
+  const response = await fetch(makeURL(API,params));
+  if(!response.ok) return;
+
+  const data = await response.json();
+  const pages = Object.values(data.query?.pages || {});
+  const image = pages[0]?.thumbnail?.source;
+
+  if(!image) return;
+
+  const container = document.getElementById(
+   "featured-image-"+index
+  );
+
+  if(container) {
+   const img = document.createElement("img");
+   img.src = safeURL(image);
+   img.alt = name;
+   img.loading = "lazy";
+   img.style.cssText =
+    "width:100%;height:215px;object-fit:cover";
+   container.replaceChildren(img);
+  }
+ } catch(e) {}
+}
+
+// ======================================
+// SEARCH
+// ======================================
+
+async function searchNature() {
+ const query = searchInput.value.trim();
+
+ if(!query) {
+  setStatus("Please enter a name or subject to explore.");
+  return;
+ }
+
+ await performSearch(query);
+}
+
+async function performSearch(query) {
+ const current = ++requestID;
+ lastQuery = query;
+
+ showLoading("Researching "+query+"...");
+ setStatus("Searching scientific reference articles...");
+
+ try {
+  const params = {
+   action:"query",
+   generator:"search",
+   gsrsearch:query,
+   gsrnamespace:"0",
+   gsrlimit:"12",
+   prop:"pageimages|extracts|info",
+   piprop:"thumbnail",
+   pithumbsize:"800",
+   exintro:"1",
+   explaintext:"1",
+   exsentences:"5",
+   inprop:"url",
+   format:"json",
+   origin:"*"
+  };
+
+  const response = await fetch(makeURL(API,params));
+
+  if(!response.ok) throw new Error("Search service unavailable.");
+
+  const data = await response.json();
+
+  if(current !== requestID) return;
+
+  const pages = Object.values(data.query?.pages || {})
+   .sort((a,b) => (a.index || 0) - (b.index || 0));
+
+  if(!pages.length) {
+   result.innerHTML = `
+    <div class="panel">
+     <h2>No matching discoveries found.</h2>
+     <p class="muted">
+      Try another name, spelling or scientific term.
+     </p>
+    </div>
+   `;
+   setStatus("No results found.");
+   return;
+  }
+
+  renderResults(pages,query);
+  setStatus("Found "+pages.length+" research articles.");
+
+ } catch(error) {
+  if(current !== requestID) return;
+
+  result.innerHTML = `
+   <div class="panel">
+    <h2>Connection unavailable</h2>
+    <p class="muted">
+     Check your internet connection and try again.
+    </p>
+    <p>${escapeHTML(error.message)}</p>
+   </div>
+  `;
+
+  setStatus("Research could not be completed.");
+ }
+}
+
+// ======================================
+// DISPLAY SEARCH RESULTS
+// ======================================
+
+function renderResults(pages,query) {
+ let html = `
+  <div class="heading">
+   <h2>🔎 Research Results</h2>
+   <span class="tag">${pages.length} RESULTS</span>
+  </div>
+  <p class="muted">Search: ${escapeHTML(query)}</p>
+  <div class="cards">
+ `;
+
+ pages.forEach(page => {
+  const title = escapeHTML(page.title);
+  const description = escapeHTML(page.extract || "");
+  const image = safeURL(page.thumbnail?.source || "");
+
+  html += `
+   <article class="card">
+    ${image
+     ? `<img src="${image}" alt="${title}" loading="lazy">`
+     : `<div style="height:120px;display:grid;place-items:center;
+       font-size:35px">🌿</div>`
+    }
+    <div class="card-body">
+     <span class="tag">RESEARCH</span>
+     <h3>${title}</h3>
+     <p>${description || "Open the article to learn more."}</p>
+     <button class="primary"
+      data-open-title="${escapeHTML(page.title)}">
+      Read Full Entry →
+     </button>
+    </div>
+   </article>
+  `;
+ });
+
+ html += "</div>";
+ result.innerHTML = html;
+}
+
+// ======================================
+// DETAILED ENCYCLOPEDIA ENTRY
+// ======================================
+
+async function openResearch(title) {
+ const current = ++requestID;
+
+ showLoading("Opening "+title+"...");
+ setStatus("Loading the reference article and photographs...");
+
+ try {
+  const response = await fetch(
+   "https://en.wikipedia.org/api/rest_v1/page/summary/"
+   + encodeURIComponent(title)
+  );
+
+  if(!response.ok) throw new Error("Article unavailable.");
+
+  const data = await response.json();
+
+  if(current !== requestID) return;
+
+  displayEntry(data,current);
+
+ } catch(error) {
+  if(current !== requestID) return;
+
+  result.innerHTML = `
+   <div class="panel">
+    <h2>Entry unavailable</h2>
+    <p class="muted">Try searching for this subject again.</p>
+   </div>
+  `;
+  setStatus("Could not open the article.");
+ }
+}
+
+async function displayEntry(data,current) {
+ const title = data.title || "Nature Discovery";
+ const description = data.extract || "Description unavailable.";
+ const image = safeURL(
+  data.originalimage?.source ||
+  data.thumbnail?.source || ""
+ );
+ const articleURL = safeURL(
+  data.content_urls?.desktop?.page || ""
+ );
+
+ result.innerHTML = `
+  <article class="panel">
+   <span class="tag">SCIENTIFIC ENCYCLOPEDIA</span>
+   <h2>${escapeHTML(title)}</h2>
+
+   ${image
+    ? `<img class="entry-image"
+       src="${image}" alt="${escapeHTML(title)}">`
+    : ""
+   }
+
+   <div class="entry-section">
+    <h3>📖 Overview</h3>
+    <p>${escapeHTML(description)}</p>
+   </div>
+
+   <div class="entry-section">
+    <h3>🔬 Anatomy and Structure</h3>
+    <p>
+     Explore the physical structures, organs, tissues
+     and biological systems of this subject.
+     Specific structures vary by organism.
+    </p>
+   </div>
+
+   <div class="entry-section">
+    <h3>🧪 Composition</h3>
+    <p>
+     Study the biological materials, cells,
+     molecules and compounds that make up this subject.
+     Exact composition requires subject-specific research.
+    </p>
+   </div>
+
+   <div class="entry-section">
+    <h3>🌱 Growth and Life Cycle</h3>
+    <p>
+     Explore development, reproduction and the stages
+     of the life cycle where applicable.
+    </p>
+   </div>
+
+   <div class="entry-section">
+    <h3>🌍 Habitat and Distribution</h3>
+    <p>
+     Learn about geographical distribution,
+     natural habitats and environmental conditions.
+    </p>
+   </div>
+
+   <div class="entry-section">
+    <h3>🛡️ Adaptations and Survival</h3>
+    <p>
+     Explore physical and behavioural adaptations
+     that help organisms survive in their environments.
+    </p>
+   </div>
+
+   <div class="entry-section">
+    <h3>🐝 Ecological Role</h3>
+    <p>
+     Understand interactions with other organisms,
+     food webs and ecosystem processes.
+    </p>
+   </div>
+
+   <div class="entry-section">
+    <h3>📚 Reference and Further Reading</h3>
+    <p>
+     The overview is taken from the reference article.
+     The additional headings are learning guides,
+     not independently verified measurements or findings.
+    </p>
+    ${articleURL
+     ? `<a href="${articleURL}" target="_blank"
+        rel="noopener noreferrer">
+        Read the full reference article ↗
+       </a>`
+     : ""
+    }
+   </div>
+
+   <div class="entry-section">
+    <h3>📸 More Real Photographs</h3>
+    <div id="gallery" class="cards">
+     <p class="muted">Loading photographs...</p>
+    </div>
+   </div>
+
+   <button class="secondary" id="backButton">
+    ← Back to Search
+   </button>
+  </article>
+ `;
+
+ setStatus("Entry opened: "+title);
+
+ loadGallery(title,current);
+}
+
+// ======================================
+// REAL PHOTOGRAPHS FROM WIKIMEDIA COMMONS
+// ======================================
+
+async function loadGallery(query,current) {
+ const gallery = document.getElementById("gallery");
+ if(!gallery) return;
+
+ try {
+  const params = {
+   action:"query",
+   generator:"search",
+   gsrsearch:query+" filetype:bitmap",
+   gsrnamespace:"6",
+   gsrlimit:"8",
+   prop:"imageinfo",
+   iiprop:"url|extmetadata",
+   iiurlwidth:"700",
+   format:"json",
+   origin:"*"
+  };
+
+  const response = await fetch(makeURL(COMMONS,params));
+
+  if(!response.ok) throw new Error("Image search unavailable.");
+
+  const data = await response.json();
+
+  if(current !== requestID) return;
+
+  const pages = Object.values(data.query?.pages || {});
+
+  if(!pages.length) {
+   gallery.innerHTML =
+    '<p class="muted">No additional photographs found.</p>';
+   return;
+  }
+
+  gallery.innerHTML = pages.map(page => {
+   const info = page.imageinfo?.[0];
+   if(!info) return "";
+
+   const imageURL = safeURL(
+    info.thumburl || info.url || ""
+   );
+
+   const description = info.extmetadata?.ImageDescription?.value || "";
+   const author = info.extmetadata?.Artist?.value || "Unknown";
+   const license = info.extmetadata?.LicenseShortName?.value || "See file page";
+   const fileURL = safeURL(info.descriptionurl || "");
+
+   if(!imageURL) return "";
+
+   return `
+    <article class="card">
+     <img src="${imageURL}"
+      loading="laz
