@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nature Book | Discover Nature</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #07150f;
+      color: white;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px;
+      background: #102c1d;
+    }
+
+    header h1 {
+      color: #9af080;
+      font-size: 32px;
+    }
+
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 35px 10px;
+    }
+
+    .hero h2 {
+      color: #a3f28c;
+      font-size: 32px;
+    }
+
+    .search {
+      display: flex;
+      gap: 8px;
+      margin: 25px auto;
+      max-width: 550px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #477451;
+      background: #12271b;
+      color: white;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #83df70;
+      font-weight: bold;
+    }
+
+    h3 { color: #a3f28c; }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 12px;
+    }
+
+    .category, .card {
+      background: #132b1d;
+      border: 1px solid #315b3e;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .category { font-size: 18px; }
+
+    .card {
+      margin-top: 20px;
+      text-align: left;
+      line-height: 1.7;
+    }
+
+    .card h2 { color: #a3f28c; }
+
+    #result { margin-top: 20px; }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #9bb5a1;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🌿 Nature Book</h1>
+    <p>Discover • Learn • Explore</p>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Explore the Natural World</h2>
+      <p>Discover the science, beauty and secrets of nature.</p>
+
+      <div class="search">
+        <input id="searchInput"
+          placeholder="Search sunflower or butterfly..."
+          onkeydown="if(event.key==='Enter') searchNature()">
+        <button onclick="searchNature()">Search</button>
+      </div>
+
+      <div id="result"></div>
+    </section>
+
+    <h3>Explore Categories</h3>
+
+    <section class="categories">
+      <div class="category">🌻<br>Plants</div>
+      <div class="category">🦋<br>Insects</div>
+      <div class="category">🦁<br>Animals</div>
+      <div class="category">🌳<br>Trees</div>
+      <div class="category">🌊<br>Oceans</div>
+      <div class="category">🍄<br>Fungi</div>
+      <div class="category">⛰️<br>Mountains</div>
+      <div class="category">🐦<br>Birds</div>
+    </section>
+
+    <section class="card">
+      <h2>🌻 Featured Discovery</h2>
+      <h3>Sunflower</h3>
+      <p><i>Helianthus annuus</i></p>
+      <p>A flowering plant known for its bright flower head and nutritious seeds.</p>
+      <p>Explore its anatomy, life cycle, habitat and survival.</p>
+    </section>
+  </main>
+
+  <footer>
+    Nature Book © 2026 — Discover the wonders of nature.
+  </footer>
+
+  <script>
+    const discoveries = {
+      sunflower: {
+        name: "Sunflower",
+        scientific: "Helianthus annuus",
+        description: "A flowering plant in the daisy family.",
+        habitat: "Sunny places with well-drained soil.",
+        life: "Seed → Seedling → Growing plant → Flowering → Seeds."
+      },
+      butterfly: {
+        name: "Butterfly",
+        scientific: "Order Lepidoptera",
+        description: "An insect with four wings covered in tiny scales.",
+        habitat: "Gardens, forests and grasslands.",
+        life: "Egg → Caterpillar → Pupa → Adult butterfly."
+      }
+    };
+
+    function searchNature() {
+      const query = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+      const item = discoveries[query];
+      const result = document.getElementById("result");
+
+      if (!item) {
+        result.textContent =
+          "No sample entry yet. Try sunflower or butterfly.";
+        return;
+      }
+
+      result.innerHTML = `
+        <div class="card">
+          <h2>${item.name}</h2>
+          <p><i>${item.scientific}</i></p>
+          <p><b>What is it?</b> ${item.description}</p>
+          <p><b>Habitat:</b> ${item.habitat}</p>
+          <p><b>Life cycle:</b> ${item.life}</p>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
