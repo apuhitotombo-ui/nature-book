@@ -1,1 +1,231 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nature Book | Scientific Encyclopedia</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07150f;color:#f3f8f1;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px;background:#102c1d;border-bottom:1px solid #315b3e}
+header h1{color:#a3f28c;font-size:30px;margin:0}
+header p{color:#c1d6c4}
+main{max-width:950px;margin:auto;padding:20px}
+.hero{text-align:center;padding:35px 5px}
+.hero h2{font-size:32px;color:#a3f28c}
+.hero p{color:#c1d6c4;line-height:1.6}
+.search{display:flex;gap:8px;max-width:600px;margin:25px auto}
+input{flex:1;min-width:0;padding:15px;border-radius:10px;border:1px solid #477451;background:#12271b;color:white;font-size:16px}
+button{padding:14px 18px;border:0;border-radius:10px;background:#83df70;color:#07150f;font-weight:bold;cursor:pointer}
+h3{color:#a3f28c}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+.category,.card{background:#132b1d;border:1px solid #315b3e;border-radius:14px;padding:18px}
+.category{text-align:center;cursor:pointer;color:white;font-size:17px}
+.category:hover{background:#20472d}
+.card{margin-top:20px;line-height:1.7}
+.card h2{color:#a3f28c}
+.card h3{margin-bottom:5px}
+.scientific{color:#a9c9ad;font-style:italic}
+.section{border-top:1px solid #315b3e;padding-top:12px;margin-top:15px}
+.tag{display:inline-block;background:#24472e;padding:5px 10px;border-radius:20px;margin:3px;font-size:13px}
+#result{margin-top:20px;text-align:left}
+.featured{margin-top:25px}
+footer{text-align:center;padding:25px;color:#9bb5a1}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌿 Nature Book</h1>
+<p>Discover • Learn • Explore</p>
+</header>
+
+<main>
+<section class="hero">
+<h2>Explore the Natural World</h2>
+<p>A scientific encyclopedia of plants, animals, insects and our planet.</p>
+
+<div class="search">
+<input id="searchInput" placeholder="Search sunflower, butterfly, rose..." onkeydown="if(event.key==='Enter')searchNature()">
+<button onclick="searchNature()">Search</button>
+</div>
+<div id="result"></div>
+</section>
+
+<h3>Explore Categories</h3>
+<section class="categories">
+<div class="category" onclick="searchCategory('Plants')">🌻<br>Plants</div>
+<div class="category" onclick="searchCategory('Insects')">🦋<br>Insects</div>
+<div class="category" onclick="searchCategory('Animals')">🦁<br>Animals</div>
+<div class="category" onclick="searchCategory('Trees')">🌳<br>Trees</div>
+<div class="category" onclick="searchCategory('Oceans')">🌊<br>Oceans</div>
+<div class="category" onclick="searchCategory('Fungi')">🍄<br>Fungi</div>
+<div class="category" onclick="searchCategory('Mountains')">⛰️<br>Mountains</div>
+<div class="category" onclick="searchCategory('Birds')">🐦<br>Birds</div>
+</section>
+
+<section class="card featured">
+<h2>🌻 Featured Discovery</h2>
+<h3>Sunflower</h3>
+<p class="scientific">Helianthus annuus</p>
+<p>A flowering plant known for its large flower head and nutritious seeds.</p>
+<button onclick="showNature('sunflower')">Explore Sunflower</button>
+</section>
+</main>
+
+<footer>Nature Book © 2026 — Discover the wonders of nature.</footer>
+
+<script>
+const discoveries={
+sunflower:{
+name:"Sunflower",
+scientific:"Helianthus annuus",
+category:"Plants",
+description:"A flowering annual plant in the daisy family, Asteraceae.",
+anatomy:"Roots absorb water and minerals. The stem supports the plant. Leaves capture sunlight. The flower head contains many tiny flowers. The fruits are commonly called sunflower seeds.",
+composition:"Sunflower kernels contain protein, unsaturated fats, fibre, vitamin E and minerals such as magnesium. Amounts vary.",
+life:"Seed → Germination → Seedling → Growing plant → Flowering → Pollination → Fruit and seed development.",
+habitat:"Native to North America. Grows in sunny places with suitable soil and water.",
+survival:"Leaves use sunlight for photosynthesis. Roots take up water. Seeds contain stored food for the developing embryo.",
+ecology:"Flowers provide pollen and nectar for insects. Seeds are food for birds and other animals.",
+facts:"A sunflower head is made of many individual flowers. The familiar striped seed is technically a fruit called an achene."
+},
+butterfly:{
+name:"Butterfly",
+scientific:"Order Lepidoptera",
+category:"Insects",
+description:"An insect whose wings are covered with tiny scales.",
+anatomy:"Body has a head, thorax and abdomen. It has six legs, two antennae, compound eyes and usually four wings.",
+composition:"Its body contains muscles, an exoskeleton made mainly of chitin, organs, water and other biological materials.",
+life:"Egg → Caterpillar (larva) → Pupa (chrysalis) → Adult butterfly.",
+habitat:"Gardens, forests, meadows and other habitats with suitable plants.",
+survival:"Camouflage, warning colours and specialised mouthparts help different species survive. Caterpillars often depend on particular host plants.",
+ecology:"Adult butterflies can pollinate flowers. Caterpillars are food for other animals.",
+facts:"Butterflies taste using sensors on their feet. Different species have different host plants and life cycles."
+},
+rose:{
+name:"Rose",
+scientific:"Genus Rosa",
+category:"Plants",
+description:"A group of flowering shrubs in the rose family, Rosaceae.",
+anatomy:"Roots, woody stems, leaves, flowers, petals, stamens and pistils. Many varieties have prickles.",
+composition:"Petals and leaves contain water, plant fibres, pigments and natural aromatic compounds.",
+life:"Seed → Germination → Seedling → Mature plant → Flowering → Fruit (rose hip) and seeds.",
+habitat:"Different rose species grow in a range of temperate and subtropical habitats.",
+survival:"Thorns or prickles can discourage some herbivores. Roots absorb water and leaves make food through photosynthesis.",
+ecology:"Rose flowers can provide nectar and pollen to visiting insects.",
+facts:"The fruit of many roses is called a rose hip. Roses belong to the same plant family as apples and strawberries."
+},
+oak:{
+name:"Oak Tree",
+scientific:"Genus Quercus",
+category:"Trees",
+description:"A group of long-lived trees and shrubs in the beech family, Fagaceae.",
+anatomy:"Roots, trunk, bark, branches, leaves, flowers and acorns. Acorns contain a seed.",
+composition:"Wood contains cellulose, hemicellulose and lignin. Leaves contain water, fibres and photosynthetic pigments.",
+life:"Acorn → Germination → Seedling → Young tree → Mature tree → Acorns.",
+habitat:"Oak species grow in forests and woodlands across many regions of the world.",
+survival:"Deep or spreading roots, protective bark and seasonal changes help many oak species cope with their environments.",
+ecology:"Oaks provide food and shelter for insects, birds, mammals and fungi.",
+facts:"Acorns are important food for many wildlife species. Some oak trees live for centuries."
+},
+lion:{
+name:"Lion",
+scientific:"Panthera leo",
+category:"Animals",
+description:"A large social wild cat native to parts of Africa, with a small population in India.",
+anatomy:"A strong body, four limbs, a flexible spine, sharp claws, powerful jaws, whiskers and keen senses.",
+composition:"Its body is made of water, proteins, fats, minerals and specialised tissues and organs.",
+life:"Cubs are born, grow through juvenile stages and eventually become adults.",
+habitat:"Grasslands, savannas and some open woodland habitats.",
+survival:"Social living, camouflage, strength and cooperative behaviour help lions survive.",
+ecology:"Lions are predators and influence the populations and behaviour of other animals.",
+facts:"Lions are the only big cats that naturally live in groups called prides."
+},
+eagle:{
+name:"Eagle",
+scientific:"Common name for several birds of prey",
+category:"Birds",
+description:"A group of large predatory birds with strong feet and hooked beaks.",
+anatomy:"Feathers, wings, a hooked beak, strong talons, keen eyesight and a lightweight skeleton.",
+composition:"Feathers are made mainly of keratin. Its body contains muscles, bones, organs and other living tissues.",
+life:"Egg → Chick → Fledgling → Independent young bird → Adult.",
+habitat:"Depending on species: mountains, forests, coasts and open country.",
+survival:"Excellent vision, powerful flight and specialised feet help eagles find and catch prey.",
+ecology:"Eagles are predators and can help regulate populations of other animals.",
+facts:"Different eagle species vary greatly in size, habitat and diet."
+},
+mushroom:{
+name:"Mushroom",
+scientific:"Fruiting body of certain fungi",
+category:"Fungi",
+description:"A mushroom is a reproductive structure produced by some fungi.",
+anatomy:"Many mushrooms have a cap, stem and spore-producing surface. The main fungal body is often a network of threads called mycelium.",
+composition:"Fungal cells have walls containing chitin and other compounds. Composition varies widely among species.",
+life:"Spores → Germination → Hyphae → Mycelium → Fruiting body → New spores.",
+habitat:"Fungi grow in many environments, including soil, forests and decaying organic matter.",
+survival:"Fungi absorb nutrients from their surroundings. Some form partnerships with plant roots.",
+ecology:"Fungi decompose organic matter and recycle nutrients. Some help plants absorb minerals.",
+facts:"Not all mushrooms are edible. Some are poisonous, and identification requires expert care."
+},
+ocean:{
+name:"Ocean",
+scientific:"Major interconnected bodies of salt water",
+category:"Oceans",
+description:"The ocean covers most of Earth's surface and contains a huge diversity of life.",
+anatomy:"Ocean environments include surface waters, deep waters, seafloor, reefs, trenches and coastal zones.",
+composition:"Seawater contains water, dissolved salts, gases and nutrients. Its salt content varies by location.",
+life:"Ocean organisms have many different life cycles, from plankton to whales.",
+habitat:"Ocean conditions range from warm shallow reefs to extremely cold and deep waters.",
+survival:"Marine organisms use adaptations such as gills, streamlined bodies, camouflage and pressure tolerance.",
+ecology:"Oceans influence climate, support food webs and provide habitats for countless species.",
+facts:"The ocean is divided into five commonly recognised ocean basins."
+}
+};
+
+function showNature(key){
+const item=discoveries[key];
+if(!item)return;
+document.getElementById("result").innerHTML=`
+<div class="card">
+<span class="tag">${item.category}</span>
+<h2>${item.name}</h2>
+<p class="scientific">${item.scientific}</p>
+<p>${item.description}</p>
+<div class="section"><h3>🔬 Anatomy</h3><p>${item.anatomy}</p></div>
+<div class="section"><h3>🧪 Composition</h3><p>${item.composition}</p></div>
+<div class="section"><h3>🌱 Life cycle</h3><p>${item.life}</p></div>
+<div class="section"><h3>🌍 Habitat</h3><p>${item.habitat}</p></div>
+<div class="section"><h3>🛡️ Survival</h3><p>${item.survival}</p></div>
+<div class="section"><h3>🐝 Ecological role</h3><p>${item.ecology}</p></div>
+<div class="section"><h3>💡 Interesting facts</h3><p>${item.facts}</p></div>
+<p><small>Educational sample entry. Details vary by species and conditions; references will be added as the library grows.</small></p>
+</div>`;
+document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+function searchNature(){
+const query=document.getElementById("searchInput").value.trim().toLowerCase();
+const key=Object.keys(discoveries).find(k=>
+k===query ||
+discoveries[k].name.toLowerCase()===query ||
+discoveries[k].scientific.toLowerCase()===query
+);
+if(key){showNature(key);return;}
+document.getElementById("result").innerHTML=
+`<div class="card"><h3>🔎 Not in our library yet</h3><p>We haven't added an entry for "<b>${query.replace(/[&<>"']/g,"")}</b>" yet. Nature Book's knowledge library will grow over time.</p></div>`;
+}
+
+function searchCategory(category){
+const items=Object.keys(discoveries).filter(k=>discoveries[k].category===category);
+document.getElementById("result").innerHTML=`
+<div class="card"><h2>${category}</h2><p>Explore these entries:</p>
+${items.length?items.map(k=>`<button style="margin:5px" onclick="showNature('${k}')">${discoveries[k].name}</button>`).join(""):"<p>More entries coming soon.</p>"}
+</div>`;
+document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
