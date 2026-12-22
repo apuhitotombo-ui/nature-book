@@ -264,5 +264,35 @@ ${visuals}
 document.getElementById("result").scrollIntoView({behavior:"smooth"});
 }
 
+function searchNature(){
+const query=document.getElementById("searchInput").value.trim().toLowerCase();
+
+const key=Object.keys(discoveries).find(k=>
+k===query ||
+discoveries[k].name.toLowerCase()===query ||
+discoveries[k].scientific.toLowerCase()===query
+);
+
+if(key){
+showNature(key);
+return;
+}
+
+document.getElementById("result").innerHTML=
+`<div class="card"><h3>🔎 Not in our library yet</h3>
+<p>We haven't added this discovery yet.</p></div>`;
+}
+
+function searchCategory(category){
+const items=Object.keys(discoveries).filter(k=>discoveries[k].category===category);
+
+document.getElementById("result").innerHTML=
+`<div class="card"><h2>${category}</h2>
+${items.length ? items.map(k=>
+`<button style="margin:5px" onclick="showNature('${k}')">${discoveries[k].name}</button>`
+).join("") : "<p>More entries coming soon.</p>"}
+</div>`;
+}
+
 
 
